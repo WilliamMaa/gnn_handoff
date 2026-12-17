@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "budget": 192,
+      "mode": "direct",
+      "seed": 17,
+      "mae_ms": 40.45805906087176,
+      "graph_mean_mae_ms": 40.45805906087176
+    }
+  ],
+  "args": {
+    "data": "data/gnn_train.jsonl.gz",
+    "plan": "train_plan.csv",
+    "output_dir": "outputs_direct_regularized",
+    "budgets": [
+      192
+    ],
+    "modes": [
+      "direct"
+    ],
+    "seeds": [
+      17
+    ],
+    "epochs": 50,
+    "patience": 10,
+    "hidden": 16,
+    "rounds": 1,
+    "dropout": 0.3,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "accumulate": 4,
+    "device": "cuda:6",
+    "output_prefix": "gnn_direct_regularized"
+  }
+}
