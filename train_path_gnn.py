@@ -146,17 +146,22 @@ def run_fold(train_graphs, val_graphs, mode, seed, args, budget, fold, output_di
     device = torch.device(args.device)
     model = PathGNN(args.hidden, args.rounds, args.dropout).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
-    targets = torch.tensor([target_value(g, mode) for g in train_graphs], dtype=torch.float32)
+    use_log_target = mode == "direct"
+    raw_targets = np.asarray([target_value(g, mode) for g in train_graphs], dtype=float)
+    transformed_targets = np.log1p(raw_targets) if use_log_target else raw_targets
+    targets = torch.tensor(transformed_targets, dtype=torch.float32)
     y_mean = float(targets.mean()); y_std = float(targets.std()) or 1.0
     best = float("inf"); best_state = None; best_epoch = 0; stale = 0
     for epoch in range(1, args.epochs + 1):
         model.train(); order = list(range(len(train_graphs))); random.shuffle(order)
-        optimizer.zero_grad(set_to_none=True)
+        optimizer.zero_grad(set_to_none=True); train_loss_sum = 0.0
         for pos, idx in enumerate(order):
             g = to_device(train_graphs[idx], device)
             pred = model(g)
-            loss = F.smooth_l1_loss((pred - y_mean) / y_std, torch.tensor((target_value(g, mode) - y_mean) / y_std, device=device))
-            (loss / args.accumulate).backward()
+            raw_target = target_value(g, mode)
+            train_target = math.log1p(raw_target) if use_log_target else raw_target
+            loss = F.smooth_l1_loss((pred - y_mean) / y_std, torch.tensor((train_target - y_mean) / y_std, device=device))
+            (loss / args.accumulate).backward(); train_loss_sum += float(loss.detach()) * args.accumulate
             if (pos + 1) % args.accumulate == 0 or pos + 1 == len(order):
                 torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
                 optimizer.step(); optimizer.zero_grad(set_to_none=True)
@@ -164,8 +169,11 @@ def run_fold(train_graphs, val_graphs, mode, seed, args, budget, fold, output_di
         with torch.no_grad():
             for g in val_graphs:
                 value = float(model(to_device(g, device))) * y_std + y_mean
+                if use_log_target:
+                    value = math.expm1(min(max(value, -20.0), 20.0))
                 errors.append(abs(prediction_value(value, g, mode) - g.target))
-        mae = float(np.mean(errors))
+        mae = float(np.mean(errors)); train_loss = train_loss_sum / max(len(order), 1)
+        print(f"epoch {epoch} train_loss {train_loss:.6f} val_mae_ms {mae:.4f} best {best:.4f}", flush=True)
         if mae < best - 1e-6:
             best = mae; best_epoch = epoch; stale = 0
             best_state = {k: v.detach().cpu() for k, v in model.state_dict().items()}
@@ -178,11 +186,14 @@ def run_fold(train_graphs, val_graphs, mode, seed, args, budget, fold, output_di
     with torch.no_grad():
         for g in val_graphs:
             value = float(model(to_device(g, device))) * y_std + y_mean
+            if use_log_target:
+                value = math.expm1(min(max(value, -20.0), 20.0))
             predictions[g.name] = prediction_value(value, g, mode)
     model_path = output_dir / "gnn_models" / f"{mode}_b{budget}_fold{fold}_seed{seed}.pt"
     model_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": best_state, "args": vars(args), "y_mean": y_mean, "y_std": y_std,
-                "budget": budget, "fold": fold, "seed": seed, "mode": mode}, model_path)
+                "budget": budget, "fold": fold, "seed": seed, "mode": mode,
+                "target_transform": "log1p" if use_log_target else "identity"}, model_path)
     return predictions, best, best_epoch
 
 
