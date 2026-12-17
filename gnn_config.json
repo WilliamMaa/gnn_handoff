@@ -1,0 +1,14 @@
+{
+  "budgets": [48, 96, 192],
+  "modes": ["direct", "residual"],
+  "seeds": [17, 29, 43],
+  "epochs": 150,
+  "patience": 15,
+  "hidden": 64,
+  "rounds": 2,
+  "dropout": 0.1,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "accumulate": 4,
+  "device": "cuda"
+}
