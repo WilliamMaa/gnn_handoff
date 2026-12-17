@@ -1,0 +1,84 @@
+nohup: ignoring input
+budget 48 residual seed 17 fold 0 MAE 0.5227 epoch 5
+budget 48 residual seed 17 fold 1 MAE 0.4064 epoch 25
+budget 48 residual seed 29 fold 0 MAE 0.5467 epoch 7
+budget 48 residual seed 29 fold 1 MAE 0.4257 epoch 1
+budget 48 residual seed 43 fold 0 MAE 0.5269 epoch 9
+budget 48 residual seed 43 fold 1 MAE 0.3867 epoch 35
+budget 96 residual seed 17 fold 0 MAE 0.4043 epoch 8
+budget 96 residual seed 17 fold 1 MAE 0.3434 epoch 29
+budget 96 residual seed 29 fold 0 MAE 0.4068 epoch 12
+budget 96 residual seed 29 fold 1 MAE 0.3389 epoch 45
+budget 96 residual seed 43 fold 0 MAE 0.4206 epoch 23
+budget 96 residual seed 43 fold 1 MAE 0.3403 epoch 37
+budget 192 residual seed 17 fold 0 MAE 0.3963 epoch 10
+budget 192 residual seed 17 fold 1 MAE 0.3435 epoch 33
+budget 192 residual seed 29 fold 0 MAE 0.3971 epoch 4
+budget 192 residual seed 29 fold 1 MAE 0.3553 epoch 24
+budget 192 residual seed 43 fold 0 MAE 0.4011 epoch 10
+budget 192 residual seed 43 fold 1 MAE 0.3488 epoch 37
+[
+  {
+    "budget": 48,
+    "mode": "residual",
+    "seed": 17,
+    "mae_ms": 0.4645813204134721,
+    "graph_mean_mae_ms": 0.4645813204134721
+  },
+  {
+    "budget": 48,
+    "mode": "residual",
+    "seed": 29,
+    "mae_ms": 0.4862099209410151,
+    "graph_mean_mae_ms": 0.4862099209410151
+  },
+  {
+    "budget": 48,
+    "mode": "residual",
+    "seed": 43,
+    "mae_ms": 0.4567917835595561,
+    "graph_mean_mae_ms": 0.4567917835595561
+  },
+  {
+    "budget": 96,
+    "mode": "residual",
+    "seed": 17,
+    "mae_ms": 0.3738479894571589,
+    "graph_mean_mae_ms": 0.3738479894571589
+  },
+  {
+    "budget": 96,
+    "mode": "residual",
+    "seed": 29,
+    "mae_ms": 0.37285375850882446,
+    "graph_mean_mae_ms": 0.37285375850882446
+  },
+  {
+    "budget": 96,
+    "mode": "residual",
+    "seed": 43,
+    "mae_ms": 0.3804421538933309,
+    "graph_mean_mae_ms": 0.3804421538933309
+  },
+  {
+    "budget": 192,
+    "mode": "residual",
+    "seed": 17,
+    "mae_ms": 0.36991257722202225,
+    "graph_mean_mae_ms": 0.36991257722202225
+  },
+  {
+    "budget": 192,
+    "mode": "residual",
+    "seed": 29,
+    "mae_ms": 0.37620055783719647,
+    "graph_mean_mae_ms": 0.37620055783719636
+  },
+  {
+    "budget": 192,
+    "mode": "residual",
+    "seed": 43,
+    "mae_ms": 0.3749499171425375,
+    "graph_mean_mae_ms": 0.3749499171425375
+  }
+]

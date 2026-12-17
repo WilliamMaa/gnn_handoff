@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "budget": 48,
+      "mode": "residual",
+      "seed": 17,
+      "mae_ms": 0.4645813204134721,
+      "graph_mean_mae_ms": 0.4645813204134721
+    },
+    {
+      "budget": 48,
+      "mode": "residual",
+      "seed": 29,
+      "mae_ms": 0.4862099209410151,
+      "graph_mean_mae_ms": 0.4862099209410151
+    },
+    {
+      "budget": 48,
+      "mode": "residual",
+      "seed": 43,
+      "mae_ms": 0.4567917835595561,
+      "graph_mean_mae_ms": 0.4567917835595561
+    },
+    {
+      "budget": 96,
+      "mode": "residual",
+      "seed": 17,
+      "mae_ms": 0.3738479894571589,
+      "graph_mean_mae_ms": 0.3738479894571589
+    },
+    {
+      "budget": 96,
+      "mode": "residual",
+      "seed": 29,
+      "mae_ms": 0.37285375850882446,
+      "graph_mean_mae_ms": 0.37285375850882446
+    },
+    {
+      "budget": 96,
+      "mode": "residual",
+      "seed": 43,
+      "mae_ms": 0.3804421538933309,
+      "graph_mean_mae_ms": 0.3804421538933309
+    },
+    {
+      "budget": 192,
+      "mode": "residual",
+      "seed": 17,
+      "mae_ms": 0.36991257722202225,
+      "graph_mean_mae_ms": 0.36991257722202225
+    },
+    {
+      "budget": 192,
+      "mode": "residual",
+      "seed": 29,
+      "mae_ms": 0.37620055783719647,
+      "graph_mean_mae_ms": 0.37620055783719636
+    },
+    {
+      "budget": 192,
+      "mode": "residual",
+      "seed": 43,
+      "mae_ms": 0.3749499171425375,
+      "graph_mean_mae_ms": 0.3749499171425375
+    }
+  ],
+  "args": {
+    "data": "data/gnn_train.jsonl.gz",
+    "plan": "train_plan.csv",
+    "output_dir": "outputs_residual",
+    "budgets": [
+      48,
+      96,
+      192
+    ],
+    "modes": [
+      "residual"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "epochs": 150,
+    "patience": 15,
+    "hidden": 64,
+    "rounds": 2,
+    "dropout": 0.1,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "accumulate": 4,
+    "device": "cuda:7",
+    "output_prefix": "gnn_residual"
+  }
+}
