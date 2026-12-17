@@ -70,7 +70,7 @@ def graph_from_raw(raw: dict) -> Graph:
     globals_x = torch.tensor([[math.log1p(len(nodes)), math.log1p(len(contents)), math.log1p(len(links)), math.log1p(len(paths)),
                                float(path_x[:, 0].mean()), float(path_x[:, 1].mean()),
                                float(path_x[:, 2].mean()), float(path_x[:, 2].max())]], dtype=torch.float32)
-    target = float(raw["labels"]["mean_ms"])
+    target = float(raw.get("labels", {}).get("mean_ms", 0.0))
     base = float(raw["analytical_base"]["Wait"]) if raw.get("analytical_base") else 0.0
     return Graph(raw["scenario"], raw["graph_id"], node_x, content_x, content_producer, link_x, path_x,
                  torch.tensor(path_links, dtype=torch.long), torch.tensor(path_ids, dtype=torch.long),
